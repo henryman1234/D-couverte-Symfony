@@ -8,6 +8,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Attribute as Vich;
 
@@ -25,14 +26,18 @@ class Recipe
     #[ORM\Column(length: 255)]
     #[Assert\Length(min: 5)]
     #[BanWord(groups: ["Extra"])]
+    #[Groups(["recipes.index"])]
     private ?string $title = null;
 
     #[ORM\Column(length: 255)]
+    #[Groups(["recipes.index"])]
+
     #[Assert\Length(min:5, groups:["Extra"])]
     #[Assert\Regex("/^[a-z0-9]+(-[a-z0-9]+)*$/", message: "Ceci n'est pas un slug valide")]
     private ?string $slug = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(["recipes.show"])]
     private ?string $content = null;
 
     #[ORM\Column]
@@ -44,10 +49,13 @@ class Recipe
     #[ORM\Column]
     #[Assert\NotBlank()]
     #[Assert\Positive()]
+    #[Groups(["recipes.index"])]
     #[Assert\LessThan(value: 1000, message: "Cette valeur est trop grande")]
     private ?int $duration = null;
 
     #[ORM\ManyToOne(inversedBy: 'recipes',  cascade: ["persist"])]
+    #[Groups(["recipes.show"])]
+
     private ?Category $category = null;
 
     #[ORM\Column(length: 255, nullable: true)]
